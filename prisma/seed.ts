@@ -92,7 +92,7 @@ const orgs: SeedOrg[] = [
   },
 ];
 
-export async function seed(prisma: PrismaClient) {
+async function seed(prisma: PrismaClient) {
   await prisma.item.deleteMany();
   await prisma.menu.deleteMany();
   await prisma.user.deleteMany();
@@ -141,9 +141,7 @@ async function main() {
   }
 }
 
-if (require.main === module) {
-  main().catch((err) => {
-    console.error(err);
-    process.exit(1);
-  });
-}
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
