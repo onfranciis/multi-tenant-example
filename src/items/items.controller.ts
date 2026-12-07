@@ -14,6 +14,7 @@ import type { Request } from 'express';
 import { AuthUser } from '../auth/jwt.strategy';
 import { JwtAuthGuard } from '../auth/jwt-auth.guard';
 import { CreateItemDto } from './dto/create-item.dto';
+import { MoveItemDto } from './dto/move-item.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
 import { ItemsService } from './items.service';
 
@@ -42,6 +43,11 @@ export class ItemsController {
   @Patch(':id')
   update(@Param('id') id: string, @Body() dto: UpdateItemDto) {
     return this.itemsService.update(id, dto);
+  }
+
+  @Patch(':id/move')
+  move(@Param('id') id: string, @Body() dto: MoveItemDto) {
+    return this.itemsService.move(id, dto);
   }
 
   @Delete(':id')

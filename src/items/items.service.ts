@@ -1,6 +1,7 @@
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateItemDto } from './dto/create-item.dto';
+import { MoveItemDto } from './dto/move-item.dto';
 import { UpdateItemDto } from './dto/update-item.dto';
 
 @Injectable()
@@ -39,6 +40,14 @@ export class ItemsService {
     return this.prisma.item.update({
       where: { id },
       data: dto,
+    });
+  }
+
+  async move(id: string, dto: MoveItemDto) {
+    await this.findOne(id);
+    return this.prisma.item.update({
+      where: { id },
+      data: { menuId: dto.menuId },
     });
   }
 
