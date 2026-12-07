@@ -7,3 +7,44 @@ generator client {
 datasource db {
   provider = "postgresql"
 }
+
+model Org {
+  id        String   @id @default(cuid())
+  name      String
+  createdAt DateTime @default(now())
+  users     User[]
+  menus     Menu[]
+  items     Item[]
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  passwordHash String
+  orgId        String
+  org          Org      @relation(fields: [orgId], references: [id])
+  createdAt    DateTime @default(now())
+}
+
+model Menu {
+  id        String   @id @default(cuid())
+  name      String
+  orgId     String
+  org       Org      @relation(fields: [orgId], references: [id])
+  items     Item[]
+  createdAt DateTime @default(now())
+}
+
+model Item {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  priceMinor  Int
+  isAvailable Boolean  @default(true)
+  orgId       String
+  org         Org      @relation(fields: [orgId], references: [id])
+  menuId      String
+  menu        Menu     @relation(fields: [menuId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
