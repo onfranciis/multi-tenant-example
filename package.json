@@ -10,7 +10,8 @@
     "start:dev": "nest start --watch",
     "start:prod": "node dist/main",
     "test:e2e": "node --experimental-vm-modules ./node_modules/jest/bin/jest.js --config ./test/jest-e2e.json --runInBand",
-    "postinstall": "prisma generate"
+    "postinstall": "prisma generate",
+    "tokens": "tsx scripts/tokens.ts"
   },
   "dependencies": {
     "@nestjs/common": "^12.6.3",
